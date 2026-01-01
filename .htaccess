@@ -1,0 +1,9 @@
+# Configuración mínima para React Router
+# Solo redirige todas las rutas al index.html para que React Router maneje la navegación
+
+RewriteEngine On
+
+# Si el archivo o directorio no existe, redirigir al index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]

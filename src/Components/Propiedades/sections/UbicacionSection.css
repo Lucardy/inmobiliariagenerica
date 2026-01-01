@@ -1,0 +1,42 @@
+/* Estilos para el botón de copiar coordenadas */
+.copy-coordinates-btn {
+    background: linear-gradient(135deg, #5faaa7 0%, #4a9b98 100%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.copy-coordinates-btn:hover {
+    background: linear-gradient(135deg, #4a9b98 0%, #3d8b88 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(95, 170, 167, 0.3);
+}
+
+.copy-coordinates-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(95, 170, 167, 0.3);
+}
+
+.copy-coordinates-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(95, 170, 167, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .copy-coordinates-btn {
+        font-size: 0.85rem;
+        padding: 10px 16px;
+    }
+}

@@ -1,0 +1,70 @@
+.chips { 
+    display: flex; 
+    gap: 8px; 
+    flex-wrap: wrap; 
+    margin: 8px 0 12px; 
+    padding: 0 1rem;
+}
+
+.chip { 
+    background: #f3f4f6; 
+    color: #374151; 
+    border: 1px solid #d1d5db; 
+    border-radius: 999px; 
+    padding: 6px 12px; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; 
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.chip:hover {
+    background: #e5e7eb;
+    border-color: #9ca3af;
+}
+
+.chip .remove { 
+    border: none; 
+    background: transparent; 
+    cursor: pointer; 
+    font-weight: bold; 
+    color: #ef4444; 
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.chip .remove:hover { 
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .chips {
+        padding: 0 0.5rem;
+        gap: 6px;
+    }
+    
+    .chip {
+        padding: 4px 10px;
+        font-size: 0.8rem;
+        gap: 6px;
+    }
+    
+    .chip .remove {
+        font-size: 1rem;
+        width: 14px;
+        height: 14px;
+    }
+}
+

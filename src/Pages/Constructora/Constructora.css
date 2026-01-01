@@ -1,0 +1,31 @@
+/* ===== PÁGINA CONSTRUCTORA ===== */
+/* Paleta de colores CIP: #5faaa7 (verde azulado), #d68500 (naranja), #bf0811 (rojo) */
+
+.constructora-page {
+    min-height: 100vh;
+    background: #f8fafc;
+    padding: 0;
+}
+
+.constructora-page-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+    .constructora-page-container {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .constructora-page {
+        padding: 1rem 0;
+    }
+    
+    .constructora-page-container {
+        padding: 0 1rem;
+    }
+}

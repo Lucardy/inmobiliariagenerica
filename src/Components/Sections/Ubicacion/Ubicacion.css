@@ -1,0 +1,217 @@
+.ubicacion-section {
+    padding: 5rem 0;
+    background: #f8fafc;
+}
+
+.ubicacion-container {
+    width: 100%;
+    margin: 0;
+}
+
+.ubicacion-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 0 2rem;
+}
+
+.header-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem 0;
+    gap: 1rem;
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.decoration-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d68500, transparent);
+    border-radius: 1px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.decoration-line::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    animation: lineSweep 4s ease-in-out infinite;
+}
+
+.header-decoration:hover .decoration-line {
+    width: 70px;
+    background: linear-gradient(90deg, transparent, #ff9f1c, transparent);
+}
+
+@keyframes lineSweep {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+.decoration-dot {
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #ff9f1c 0%, #d68500 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(214, 133, 0, 0.4), 0 0 16px rgba(214, 133, 0, 0.2);
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.decoration-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border: 1px solid rgba(214, 133, 0, 0.3);
+    border-radius: 50%;
+    animation: dotRotate 3s linear infinite;
+}
+
+.decoration-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(214, 133, 0, 0.2);
+    border-radius: 50%;
+    animation: dotRotate 3s linear infinite reverse;
+}
+
+.header-decoration:hover .decoration-dot {
+    transform: scale(1.3);
+    box-shadow: 0 0 12px rgba(214, 133, 0, 0.6), 0 0 24px rgba(214, 133, 0, 0.3);
+}
+
+@keyframes dotRotate {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+        opacity: 0.8;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.ubicacion-header h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8d8a 30%, #5faaa7 60%, #3d7a77 100%);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    position: relative;
+    animation: gradientShift 6s ease infinite;
+}
+
+.ubicacion-header p {
+    font-size: 1.2rem;
+    color: #666666;
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.mapa-container {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+    padding: 1rem;
+    width: 100%;
+    margin: 0;
+    border: 1px solid #e0e0e0;
+}
+
+.mapa-container iframe {
+    display: block;
+    width: 100%;
+    height: 500px;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .ubicacion-section {
+        padding: 3rem 0;
+    }
+    
+    .ubicacion-header {
+        padding: 0 1rem;
+    }
+
+    .ubicacion-header h2 {
+        font-size: 2rem;
+    }
+
+    .ubicacion-header p {
+        font-size: 1rem;
+    }
+
+    .mapa-container {
+        padding: 0.5rem;
+    }
+
+    .mapa-container iframe {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ubicacion-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .mapa-container iframe {
+        height: 350px;
+    }
+} 

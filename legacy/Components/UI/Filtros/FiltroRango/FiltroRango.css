@@ -1,0 +1,76 @@
+.filtro-rango-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtro-rango-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+}
+
+.filtro-rango-label svg {
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.filtro-rango-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filtro-rango-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background: #ffffff;
+    color: #374151;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.filtro-rango-input:focus {
+    outline: none;
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.filtro-rango-input::placeholder {
+    color: #9ca3af;
+}
+
+.filtro-rango-separador {
+    color: #6b7280;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filtro-rango-inputs {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .filtro-rango-separador {
+        display: none;
+    }
+    
+    .filtro-rango-input {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+    
+    .filtro-rango-label {
+        font-size: 0.8rem;
+    }
+}

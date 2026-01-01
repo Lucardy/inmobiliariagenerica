@@ -1,0 +1,233 @@
+/* ===== BOTONES DE ACCIÓN ===== */
+/* Paleta de colores CIP: #5faaa7 (verde azulado), #d68500 (naranja), #bf0811 (rojo) */
+
+.propiedad-detalle-actions {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 16px; /* Más redondeado */
+    padding: 2rem; /* Más padding */
+    margin-top: 0;
+    border: 1px solid rgba(95, 170, 167, 0.15);
+    box-shadow: 0 4px 20px rgba(95, 170, 167, 0.12), 
+                0 2px 8px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+}
+
+.acciones-content {
+    display: flex;
+    gap: 1rem; /* Más espacio entre botones */
+}
+
+.acciones-content button {
+    flex: 1;
+    padding: 1.25rem 2rem !important; /* Más padding horizontal - forzar */
+    border-radius: 14px !important; /* Más redondeado - forzar */
+    font-weight: 700 !important; /* Más bold - forzar */
+    font-size: 1.05rem !important; /* Más grande - forzar */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none !important;
+    cursor: pointer;
+    display: flex !important; /* Forzar flex */
+    align-items: center !important; /* Alineación vertical perfecta */
+    justify-content: center !important; /* Centrado horizontal */
+    gap: 0.875rem !important; /* Espacio óptimo entre icono y texto - forzar */
+    min-height: 60px !important; /* Más alto - forzar */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+    position: relative;
+    overflow: hidden;
+    line-height: 1.2 !important; /* Altura de línea consistente */
+}
+
+/* Asegurar que los iconos y texto estén perfectamente alineados */
+.acciones-content button svg,
+.acciones-content button > svg {
+    font-size: 1.3rem !important; /* Iconos más grandes y visibles */
+    flex-shrink: 0 !important; /* No se encogen */
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 1.3rem !important; /* Ancho fijo para consistencia */
+    height: 1.3rem !important; /* Alto fijo para consistencia */
+    vertical-align: middle !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Asegurar que el texto esté bien alineado */
+.acciones-content button span,
+.acciones-content button .ui-btn-text {
+    display: inline-flex !important;
+    align-items: center !important;
+    line-height: 1.2 !important;
+    vertical-align: middle !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+}
+
+/* Asegurar que todos los elementos hijos estén alineados verticalmente */
+.acciones-content button > * {
+    display: inline-flex !important;
+    align-items: center !important;
+    vertical-align: middle !important;
+    line-height: 1 !important;
+}
+
+/* Asegurar que el contenedor flex esté perfectamente centrado */
+.acciones-content button {
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.acciones-content button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.acciones-content button:active {
+    transform: translateY(-1px);
+}
+
+/* Botón principal (Llamar) */
+.acciones-content button:first-child {
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: white;
+    border: 2px solid #5faaa7;
+    box-shadow: 0 6px 20px rgba(95, 170, 167, 0.3);
+}
+
+.acciones-content button:first-child:hover {
+    background: linear-gradient(135deg, #4a8f8c 0%, #3d7a78 100%);
+    border-color: #4a8f8c;
+    box-shadow: 0 10px 30px rgba(95, 170, 167, 0.4);
+}
+
+.acciones-content button:first-child svg,
+.acciones-content button:first-child > svg {
+    font-size: 1.3rem !important; /* Icono más grande */
+    color: white !important;
+    width: 1.3rem !important;
+    height: 1.3rem !important;
+}
+
+/* Botones secundarios (WhatsApp y Email) */
+.acciones-content button:not(:first-child) {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    color: #5faaa7;
+    border: 2px solid rgba(95, 170, 167, 0.2);
+    font-weight: 600;
+}
+
+.acciones-content button:not(:first-child) svg {
+    color: #5faaa7;
+}
+
+.acciones-content button:not(:first-child):not(:nth-child(2)):hover {
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: white;
+    border-color: #5faaa7;
+}
+
+.acciones-content button:not(:first-child):not(:nth-child(2)):hover svg {
+    color: white;
+}
+
+.acciones-content button:not(:first-child) svg,
+.acciones-content button:not(:first-child) > svg {
+    font-size: 1.3rem !important; /* Icono más grande */
+    transition: all 0.3s ease;
+    width: 1.3rem !important;
+    height: 1.3rem !important;
+}
+
+.acciones-content button:not(:first-child):hover svg {
+    transform: scale(1.1);
+}
+
+/* Efecto especial para WhatsApp */
+.acciones-content button:nth-child(2) {
+    border-color: #e5e7eb;
+}
+
+.acciones-content button:nth-child(2):hover {
+    background: linear-gradient(135deg, #25d366 0%, #20ba5a 100%);
+    border-color: #25d366;
+    color: white;
+}
+
+.acciones-content button:nth-child(2):hover svg {
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Efecto especial para Email */
+.acciones-content button:nth-child(3):hover svg {
+    color: white;
+    transform: scale(1.1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .acciones-content {
+        gap: 0.875rem;
+    }
+    
+    .acciones-content button {
+        padding: 1rem 1.5rem !important;
+        font-size: 0.95rem !important;
+        min-height: 56px !important;
+    }
+    
+    .acciones-content button svg,
+    .acciones-content button > svg {
+        font-size: 1.2rem !important;
+        width: 1.2rem !important;
+        height: 1.2rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .propiedad-detalle-actions {
+        padding: 1.5rem;
+        margin-top: 0;
+    }
+    
+    .acciones-content {
+        flex-direction: column;
+        gap: 0.875rem; /* Más espacio entre botones */
+    }
+    
+    .acciones-content button {
+        padding: 1rem 1.5rem !important;
+        font-size: 1rem !important;
+        min-height: 56px !important; /* Mantener altura generosa */
+        width: 100%;
+    }
+    
+    .acciones-content button svg,
+    .acciones-content button > svg {
+        font-size: 1.25rem !important;
+        width: 1.25rem !important;
+        height: 1.25rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .propiedad-detalle-actions {
+        padding: 1.25rem;
+    }
+    
+    .acciones-content button {
+        padding: 0.875rem 1.25rem !important;
+        font-size: 0.95rem !important;
+        min-height: 52px !important; /* Mantener altura cómoda */
+        gap: 0.75rem !important;
+    }
+    
+    .acciones-content button svg,
+    .acciones-content button > svg {
+        font-size: 1.15rem !important;
+        width: 1.15rem !important;
+        height: 1.15rem !important;
+    }
+}

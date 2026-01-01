@@ -1,0 +1,285 @@
+/* ===== CARACTERÍSTICAS ===== */
+/* Paleta de colores CIP: #5faaa7 (verde azulado), #d68500 (naranja), #bf0811 (rojo) */
+
+/* ===== DESCRIPCIÓN ===== */
+.propiedad-detalle-descripcion {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0.75rem;
+}
+
+.descripcion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0 0 0.75rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.descripcion-titulo svg {
+    color: #5faaa7;
+    font-size: 0.875rem;
+}
+
+.descripcion-contenido p {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #4b5563;
+    margin: 0;
+    white-space: pre-line;
+    font-weight: 400;
+}
+
+/* ===== CARACTERÍSTICAS ADICIONALES ===== */
+.propiedad-detalle-caracteristicas-adicionales {
+    background: #ffffff;
+    border-radius: 16px; /* Más redondeado */
+    padding: 2rem; /* Más padding */
+    border: 1px solid rgba(95, 170, 167, 0.15);
+    box-shadow: 0 4px 20px rgba(95, 170, 167, 0.12), 
+                0 2px 8px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+    margin-bottom: 0;
+    transition: all 0.3s ease;
+}
+
+.propiedad-detalle-caracteristicas-adicionales:hover {
+    box-shadow: 0 8px 30px rgba(95, 170, 167, 0.15), 
+                0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.caracteristicas-adicionales-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem; /* Más grande */
+    font-weight: 700; /* Más bold */
+    color: #111827;
+    margin: 0 0 1.5rem 0; /* Más espacio */
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(95, 170, 167, 0.2); /* Borde más visible */
+    letter-spacing: -0.02em;
+}
+
+.caracteristicas-adicionales-titulo svg {
+    color: #5faaa7;
+    font-size: 1.25rem; /* Más grande */
+    background: linear-gradient(135deg, rgba(95, 170, 167, 0.1) 0%, rgba(95, 170, 167, 0.05) 100%);
+    padding: 0.5rem;
+    border-radius: 10px;
+}
+
+/* Categorías de características */
+.caracteristicas-categorias {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.categoria-caracteristicas {
+    background: #f9fafb;
+    border-radius: 6px;
+    padding: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.categoria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.categoria-icono-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.categoria-icono-titulo svg {
+    color: #5faaa7;
+    font-size: 0.875rem;
+}
+
+.categoria-titulo {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+}
+
+.categoria-cantidad {
+    background: #5faaa7;
+    color: white;
+    padding: 0.125rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    min-width: 24px;
+    text-align: center;
+}
+
+.caracteristicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.5rem;
+}
+
+.caracteristica-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: #ffffff;
+    border-radius: 4px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+}
+
+.caracteristica-item:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.caracteristica-item::before {
+    content: '✓';
+    color: #5faaa7;
+    font-weight: 600;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+
+.caracteristica-nombre {
+    font-weight: 500;
+    color: #374151;
+    font-size: 0.75rem;
+    flex: 1;
+}
+
+.caracteristica-valor {
+    font-weight: 600;
+    color: #111827;
+    font-size: 0.75rem;
+    background: #f3f4f6;
+    padding: 0.125rem 0.375rem;
+    border-radius: 4px;
+    border: 1px solid #e5e7eb;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .caracteristicas-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .propiedad-detalle-descripcion,
+    .propiedad-detalle-caracteristicas-adicionales {
+        padding: 0.875rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .descripcion-titulo {
+        font-size: 0.875rem;
+        margin-bottom: 0.625rem;
+    }
+    
+    .descripcion-contenido p {
+        font-size: 0.8rem;
+    }
+    
+    .caracteristicas-adicionales-titulo {
+        font-size: 0.875rem;
+        margin-bottom: 0.625rem;
+    }
+    
+    .caracteristicas-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 0.375rem;
+    }
+    
+    .categoria-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.375rem;
+    }
+    
+    .categoria-caracteristicas {
+        padding: 0.625rem;
+    }
+    
+    .caracteristica-item {
+        padding: 0.375rem;
+        gap: 0.375rem;
+    }
+    
+    .caracteristica-nombre {
+        font-size: 0.7rem;
+    }
+    
+    .caracteristica-valor {
+        font-size: 0.7rem;
+    }
+}
+
+/* Estilos para el nuevo título de sección */
+.seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.seccion-titulo svg {
+    color: #5faaa7;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 480px) {
+    .propiedad-detalle-descripcion,
+    .propiedad-detalle-caracteristicas-adicionales {
+        padding: 0.75rem;
+    }
+    
+    .descripcion-titulo {
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .descripcion-contenido p {
+        font-size: 0.75rem;
+    }
+    
+    .caracteristicas-adicionales-titulo {
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .caracteristicas-grid {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+    
+    .caracteristica-item {
+        padding: 0.5rem;
+    }
+    
+    .categoria-titulo {
+        font-size: 0.8rem;
+    }
+}

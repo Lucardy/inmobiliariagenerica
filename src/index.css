@@ -1,0 +1,65 @@
+/* Importar fuentes de Google Fonts para consistencia */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #111827;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Asegurar que todos los elementos usen box-sizing border-box */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+a { color: inherit; }
+button { border-radius: 10px; }
+
+/* Ocultar visualmente texto auxiliar para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Asegurar un tamaño mínimo para elementos táctiles (WCAG 2.1 - mínimo 44x44px) */
+button, [type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], a[href], select, input[type="file"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Mejorar áreas táctiles en móvil */
+@media (max-width: 768px) {
+  button, [type="button"], [type="submit"], [type="reset"], a[href] {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0.75rem 1rem;
+  }
+  
+  /* Asegurar que los inputs sean fáciles de usar en móvil */
+  input, textarea, select {
+    font-size: 16px; /* Previene zoom automático en iOS */
+    min-height: 48px;
+  }
+}
+

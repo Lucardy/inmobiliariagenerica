@@ -1,0 +1,386 @@
+/* ===== FORMULARIO DE PROPIEDAD ===== */
+/* Paleta de colores CIP: #5faaa7 (verde azulado), #d68500 (naranja), #bf0811 (rojo) */
+
+.form-propiedad-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+}
+
+.form-propiedad-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 3rem 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    border-radius: 24px;
+    border: 1px solid rgba(95, 170, 167, 0.15);
+    box-shadow: 0 20px 40px rgba(95, 170, 167, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-propiedad-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #5faaa7 0%, #d68500 50%, #bf0811 100%);
+}
+
+/* ===== NAVEGACIÓN DEL HEADER ===== */
+.header-navigation {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    z-index: 10;
+}
+
+.volver-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(95, 170, 167, 0.25);
+    text-decoration: none;
+}
+
+.volver-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(95, 170, 167, 0.35);
+    background: linear-gradient(135deg, #4a8f8c 0%, #3d7a78 100%);
+}
+
+.volver-btn svg {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.volver-btn:hover svg {
+    transform: translateX(-3px);
+}
+
+/* ===== CONTENIDO DEL HEADER ===== */
+.header-content {
+    position: relative;
+    z-index: 5;
+}
+
+.header-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(95, 170, 167, 0.1) 0%, rgba(214, 133, 0, 0.1) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    border: 3px solid rgba(95, 170, 167, 0.2);
+    transition: all 0.3s ease;
+}
+
+.header-icon svg {
+    font-size: 2.5rem;
+    color: #5faaa7;
+    transition: all 0.3s ease;
+}
+
+.form-propiedad-header:hover .header-icon {
+    background: linear-gradient(135deg, rgba(95, 170, 167, 0.2) 0%, rgba(214, 133, 0, 0.2) 100%);
+    border-color: rgba(95, 170, 167, 0.4);
+    transform: scale(1.05);
+}
+
+.form-propiedad-header:hover .header-icon svg {
+    color: #4a8f8c;
+    transform: scale(1.1);
+}
+
+.form-propiedad-header h1 {
+    color: #1a1a1a;
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+.form-propiedad-header p {
+    color: #6b7280;
+    font-size: 1.25rem;
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ===== ESTADOS DE CARGA Y ERROR ===== */
+.editar-propiedad-loading,
+.editar-propiedad-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 24px;
+    border: 1px solid rgba(95, 170, 167, 0.15);
+    box-shadow: 0 20px 40px rgba(95, 170, 167, 0.08);
+}
+
+.editar-propiedad-loading p {
+    margin-top: 1rem;
+    color: #6b7280;
+    font-size: 1.1rem;
+}
+
+.editar-propiedad-error h2 {
+    color: #bf0811;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.editar-propiedad-error p {
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.editar-propiedad-error button {
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(95, 170, 167, 0.25);
+}
+
+.editar-propiedad-error button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(95, 170, 167, 0.35);
+}
+
+/* ===== ELIMINAR PROPIEDAD ===== */
+.eliminar-propiedad-container {
+    padding: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.eliminar-propiedad-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid rgba(95, 170, 167, 0.15);
+    box-shadow: 0 20px 40px rgba(95, 170, 167, 0.08);
+}
+
+.eliminar-propiedad-header h2 {
+    color: #bf0811;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.eliminar-propiedad-header p {
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.eliminar-propiedad-header .warning {
+    background: rgba(191, 8, 17, 0.05);
+    color: #bf0811;
+    padding: 1rem;
+    border-radius: 12px;
+    border-left: 4px solid #bf0811;
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+/* ===== BOTONES DE ACCIÓN ===== */
+.eliminar-propiedad-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.eliminar-propiedad-actions button {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.eliminar-propiedad-actions .btn-cancelar {
+    background: #f1f5f9;
+    color: #6b7280;
+    border: 2px solid #e2e8f0;
+}
+
+.eliminar-propiedad-actions .btn-cancelar:hover {
+    background: #e2e8f0;
+    color: #475569;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.eliminar-propiedad-actions .btn-eliminar {
+    background: linear-gradient(135deg, #bf0811 0%, #dc2626 100%);
+    color: white;
+    box-shadow: 0 8px 25px rgba(191, 8, 17, 0.25);
+}
+
+.eliminar-propiedad-actions .btn-eliminar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(191, 8, 17, 0.35);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .form-propiedad-container {
+        max-width: 100%;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-propiedad-container {
+        padding: 1rem;
+    }
+    
+    .form-propiedad-header {
+        padding: 2rem 1rem;
+        margin-bottom: 2rem;
+        border-radius: 20px;
+    }
+    
+    .header-navigation {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    
+    .volver-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1.25rem;
+        font-size: 0.9rem;
+    }
+    
+    .header-icon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 1.5rem;
+    }
+    
+    .header-icon svg {
+        font-size: 2rem;
+    }
+    
+    .form-propiedad-header h1 {
+        font-size: 2.25rem;
+    }
+    
+    .form-propiedad-header p {
+        font-size: 1.125rem;
+    }
+    
+    .eliminar-propiedad-actions {
+        flex-direction: column;
+    }
+    
+    .eliminar-propiedad-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-propiedad-container {
+        padding: 0.75rem;
+    }
+    
+    .form-propiedad-header {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+    }
+    
+    .header-icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 1rem;
+    }
+    
+    .header-icon svg {
+        font-size: 1.5rem;
+    }
+    
+    .form-propiedad-header h1 {
+        font-size: 2rem;
+    }
+    
+    .form-propiedad-header p {
+        font-size: 1rem;
+    }
+    
+    .volver-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-propiedad-container {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.form-propiedad-header {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.header-icon {
+    animation: fadeInUp 1s ease-out;
+} 

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Página principal -->
+  <url>
+    <loc>https://inmobiliariacip.com.ar/</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  
+  <!-- Catálogo de propiedades -->
+  <url>
+    <loc>https://inmobiliariacip.com.ar/propiedades</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Propiedades en venta -->
+  <url>
+    <loc>https://inmobiliariacip.com.ar/propiedades?operacion=1</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Propiedades en alquiler -->
+  <url>
+    <loc>https://inmobiliariacip.com.ar/propiedades?operacion=2</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Mapa de propiedades -->
+  <url>
+    <loc>https://inmobiliariacip.com.ar/mapa-propiedades</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Vender propiedad -->
+  <url>
+    <loc>https://inmobiliariacip.com.ar/vender-propiedad</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Constructora -->
+  <url>
+    <loc>https://inmobiliariacip.com.ar/constructora</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Nota: Las propiedades individuales se deben agregar dinámicamente -->
+  <!-- Ejemplo de cómo debería verse una propiedad individual: -->
+  <!--
+  <url>
+    <loc>https://inmobiliariacip.com.ar/propiedades/123</loc>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://inmobiliariacip.com.ar/api/uploads/propiedades/imagen.jpg</image:loc>
+      <image:title>Título de la propiedad</image:title>
+    </image:image>
+  </url>
+  -->
+</urlset>
+
+

@@ -1,0 +1,167 @@
+{
+  "titulo": "Casa de Prueba Completa - Sistema Optimizado",
+  "descripcion": "Propiedad de prueba para verificar que todos los campos básicos y características adicionales funcionan correctamente después de la optimización del sistema.",
+  "tipo_propiedad_id": 1,
+  "precio": 150000,
+  "precio_oferta": 140000,
+  "expensas": 15000,
+  "moneda": "USD",
+  "operacion": "venta",
+  "estado": "disponible",
+  "direccion": "Calle de Prueba 123, Barrio Test",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=test",
+  "barrio": "Centro",
+  "ciudad": "San Luis Capital",
+  "codigo_postal": "5700",
+  "ubicacion_id": 2,
+  "ubicacion_barrio_id": 7,
+  "latitud": -33.301726,
+  "longitud": -66.337752,
+  "metros_cuadrados": 120.50,
+  "habitaciones": 3,
+  "banos": 2,
+  "ambientes": 5,
+  "ano_construccion": 2020,
+  "codigo": "CASA-TEST-001",
+  "destacada": true,
+  "destacada_hasta": "2025-12-31",
+  "caracteristicas": [
+    {
+      "caracteristica_id": 6,
+      "valor": "5"
+    },
+    {
+      "caracteristica_id": 7,
+      "valor": "Norte"
+    },
+    {
+      "caracteristica_id": 8,
+      "valor": "Excelente"
+    },
+    {
+      "caracteristica_id": 9,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 10,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 11,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 12,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 13,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 14,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 15,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 16,
+      "valor": "REF-TEST-001"
+    },
+    {
+      "caracteristica_id": 17,
+      "valor": "100.00"
+    },
+    {
+      "caracteristica_id": 18,
+      "valor": "20.50"
+    },
+    {
+      "caracteristica_id": 19,
+      "valor": "200.00"
+    },
+    {
+      "caracteristica_id": 20,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 21,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 22,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 23,
+      "valor": "2"
+    },
+    {
+      "caracteristica_id": 24,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 25,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 26,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 27,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 28,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 29,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 30,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 31,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 32,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 33,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 34,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 36,
+      "valor": "15.00"
+    },
+    {
+      "caracteristica_id": 37,
+      "valor": "20.00"
+    },
+    {
+      "caracteristica_id": 38,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 39,
+      "valor": "1"
+    },
+    {
+      "caracteristica_id": 40,
+      "valor": "1"
+    }
+  ]
+}
+

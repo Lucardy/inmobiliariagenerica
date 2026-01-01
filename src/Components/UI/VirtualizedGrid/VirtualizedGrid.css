@@ -1,0 +1,41 @@
+/* ===== VIRTUALIZED GRID ===== */
+
+.virtualized-grid-container {
+    width: 100%;
+    position: relative;
+    min-height: 600px;
+    max-height: calc(100vh - 300px); /* Ajustar según el header y otros elementos */
+}
+
+/* Scrollbar styling */
+.virtualized-grid-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.virtualized-grid-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.virtualized-grid-container::-webkit-scrollbar-thumb {
+    background: #5faaa7;
+    border-radius: 4px;
+}
+
+.virtualized-grid-container::-webkit-scrollbar-thumb:hover {
+    background: #4a8f8c;
+}
+
+/* Smooth scrolling */
+.virtualized-grid-container {
+    scroll-behavior: smooth;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .virtualized-grid-container {
+        scroll-behavior: auto; /* Desactivar smooth scroll en móviles para mejor rendimiento */
+    }
+}
+

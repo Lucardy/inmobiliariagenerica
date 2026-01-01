@@ -1,0 +1,441 @@
+.buscador-hero {
+    width: 100%;
+    max-width: 1200px; /* Aumentado para dar más espacio a los inputs */
+    margin: 0 auto;
+}
+
+/* ===== REGLAS ESPECÍFICAS PARA PREVENIR CONFLICTOS CON EL CATÁLOGO ===== */
+/* Forzar background blanco en todos los triggers del buscador, sobrescribiendo cualquier estilo del catálogo */
+.buscador-hero .searchable-select .searchable-trigger,
+.buscador-hero .buscador-searchable .searchable-trigger,
+.buscador-hero .filtro-searchable .searchable-trigger,
+.buscador-hero .buscador-filtro-grupo .searchable-select .searchable-trigger,
+.buscador-hero .buscador-filtro-grupo .buscador-searchable .searchable-trigger,
+.buscador-hero .buscador-filtro-grupo .filtro-searchable .searchable-trigger {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+}
+
+/* Aplicar en todos los estados */
+.buscador-hero .searchable-select .searchable-trigger:hover,
+.buscador-hero .buscador-searchable .searchable-trigger:hover,
+.buscador-hero .filtro-searchable .searchable-trigger:hover,
+.buscador-hero .searchable-select.open .searchable-trigger,
+.buscador-hero .buscador-searchable.open .searchable-trigger,
+.buscador-hero .filtro-searchable.open .searchable-trigger,
+.buscador-hero .searchable-select .searchable-trigger:focus,
+.buscador-hero .buscador-searchable .searchable-trigger:focus,
+.buscador-hero .filtro-searchable .searchable-trigger:focus,
+.buscador-hero .searchable-select .searchable-trigger:focus-within,
+.buscador-hero .buscador-searchable .searchable-trigger:focus-within,
+.buscador-hero .filtro-searchable .searchable-trigger:focus-within {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+}
+
+.buscador-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+/* Asegurar que no haya elementos con background que interfieran */
+.buscador-container * {
+    box-sizing: border-box;
+}
+
+/* Prevenir que los estilos del catálogo afecten al buscador */
+.buscador-hero .filtro-grupo,
+.buscador-hero .buscador-filtro-grupo {
+    /* Resetear cualquier estilo que pueda venir del catálogo */
+    background: none !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Asegurar que los elementos hijos tampoco tengan fondos no deseados */
+.buscador-hero .filtro-grupo > *,
+.buscador-hero .buscador-filtro-grupo > * {
+    background: transparent !important;
+}
+
+/* Excepto el trigger que SÍ debe tener fondo blanco */
+.buscador-hero .filtro-grupo .searchable-trigger,
+.buscador-hero .buscador-filtro-grupo .searchable-trigger {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+.buscador-filtros {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto; /* Los 3 inputs con el mismo ancho */
+    gap: 1.5rem; /* Espaciado uniforme entre todos los elementos */
+    align-items: end; /* Alinear todos los elementos al final */
+    align-content: end; /* Asegurar alineación del grid */
+}
+
+.buscador-hero .filtro-grupo,
+.buscador-hero .buscador-filtro-grupo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Evita que se desborde */
+    align-self: end; /* Asegurar alineación vertical */
+    /* Anular estilos del catálogo que pueden interferir */
+    background: transparent !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Asegurar que el trigger dentro del buscador siempre tenga fondo blanco */
+.buscador-hero .buscador-filtro-grupo .searchable-select .searchable-trigger,
+.buscador-hero .buscador-filtro-grupo .buscador-searchable .searchable-trigger {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+/* ===== SEARCHABLE SELECT INTEGRADO ===== */
+.buscador-hero .buscador-searchable,
+.buscador-hero .filtro-searchable {
+    width: 100%;
+}
+
+.buscador-hero .buscador-searchable .searchable-trigger,
+.buscador-hero .filtro-searchable .searchable-trigger {
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff !important; /* Forzar background blanco */
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Asegura que padding no afecte el ancho */
+    position: relative;
+    z-index: 1;
+}
+
+/* Forzar background blanco en todos los estados */
+.buscador-hero .buscador-searchable .searchable-trigger,
+.buscador-hero .buscador-searchable .searchable-trigger:hover,
+.buscador-hero .buscador-searchable .searchable-trigger:focus,
+.buscador-hero .buscador-searchable .searchable-trigger:focus-within,
+.buscador-hero .buscador-searchable.open .searchable-trigger {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+.buscador-hero .filtro-searchable .searchable-dropdown {
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+}
+
+.buscador-hero .filtro-searchable .searchable-option:hover {
+    background: #f9fafb;
+}
+
+.buscador-hero .filtro-searchable .searchable-option.focused {
+    background: #f0f9ff;
+    border-left: 3px solid #10b981;
+}
+
+.buscador-hero .filtro-searchable .searchable-option.selected {
+    background: #ecfdf5;
+    border-left: 3px solid #10b981;
+}
+
+/* ===== CONSISTENCIA VISUAL PARA TODOS LOS CAMPOS ===== */
+.buscador-hero .filtro-searchable .searchable-trigger,
+.buscador-hero .buscador-btn {
+    min-height: 48px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #374151;
+    vertical-align: bottom; /* Asegurar alineación vertical */
+}
+
+/* Todos los inputs tienen el mismo ancho ahora */
+
+.buscador-hero .filtro-searchable .searchable-trigger .trigger-text.placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+/* Asegurar que los iconos tengan el mismo tamaño */
+.buscador-hero .filtro-searchable .trigger-icon {
+    font-size: 1rem;
+    color: #6b7280;
+}
+
+/* Asegurar que los estados de hover sean consistentes */
+.buscador-hero .buscador-searchable .searchable-trigger:hover,
+.buscador-hero .filtro-searchable .searchable-trigger:hover {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    background: #ffffff !important; /* Mantener background blanco en hover */
+    background-color: #ffffff !important;
+}
+
+.buscador-hero .buscador-searchable .searchable-trigger:focus-within,
+.buscador-hero .filtro-searchable .searchable-trigger:focus-within {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    background: #ffffff !important; /* Mantener background blanco en focus */
+    background-color: #ffffff !important;
+}
+
+/* ===== BOTÓN BUSCAR ===== */
+.buscador-hero .buscador-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 14px 2.5rem;
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 130px;
+    height: 48px !important; /* Misma altura que los campos - forzar altura */
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3),
+                0 2px 8px rgba(16, 185, 129, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.02em;
+    align-self: end; /* Asegurar alineación vertical */
+    vertical-align: bottom;
+}
+
+.buscador-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.buscador-btn:hover::before {
+    left: 100%;
+}
+
+.buscador-btn:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4),
+                0 4px 15px rgba(16, 185, 129, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.buscador-btn:active {
+    transform: translateY(-1px) scale(1);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+}
+
+.buscador-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.buscador-btn svg {
+    font-size: 1.1rem;
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+    .buscador-container {
+        max-width: 95%;
+    }
+    
+    .buscador-filtros {
+        gap: 1.2rem; /* Reducir ligeramente el gap en pantallas medianas */
+    }
+}
+
+@media (max-width: 768px) {
+    .buscador-container {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+    
+    .buscador-filtros {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .buscador-btn {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+    
+    .filtro-searchable .searchable-trigger {
+        min-height: 44px;
+        padding: 10px 14px;
+    }
+    
+    .buscador-btn {
+        height: 44px; /* Mantener consistencia */
+    }
+}
+
+@media (max-width: 480px) {
+    .buscador-container {
+        padding: 1rem;
+        border-radius: 15px;
+    }
+    
+    .buscador-filtros {
+        gap: 0.8rem; /* Reducir gap en mobile */
+    }
+    
+    .filtro-searchable .searchable-trigger {
+        min-height: 40px;
+        padding: 8px 12px;
+    }
+    
+    .buscador-btn {
+        height: 40px; /* Mantener consistencia */
+        padding: 10px 1.5rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* ===== ESTADOS ESPECIALES ===== */
+.buscador-hero .filtro-searchable.error .searchable-trigger {
+    border-color: #ef4444;
+    background: #ffffff !important;
+}
+
+.buscador-hero .filtro-searchable.error .searchable-trigger:hover {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    background: #ffffff !important;
+}
+
+.buscador-hero .filtro-searchable.disabled .searchable-trigger {
+    background: #f9fafb !important;
+    border-color: #d1d5db;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== ANIMACIONES Y TRANSICIONES ===== */
+.buscador-hero .filtro-searchable .searchable-trigger {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.buscador-hero .filtro-searchable .searchable-dropdown {
+    animation: dropdownSlideIn 0.2s ease-out;
+}
+
+@keyframes dropdownSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+    .buscador-hero .filtro-searchable .searchable-trigger,
+    .buscador-hero .buscador-btn {
+        transition: none;
+    }
+    
+    .buscador-hero .filtro-searchable .searchable-dropdown {
+        animation: none;
+    }
+}
+
+/* ===== ESTADOS DE FOCUS ===== */
+.buscador-hero .filtro-searchable .searchable-trigger:focus-within {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+    background: #ffffff !important;
+}
+
+.buscador-hero .buscador-btn:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* ===== MEJORAS ADICIONALES ===== */
+.buscador-hero .filtro-grupo:focus-within {
+    z-index: 10; /* Asegura que el campo enfocado esté por encima */
+}
+
+/* Asegurar que los dropdowns no se corten */
+.buscador-hero .filtro-searchable .searchable-dropdown {
+    z-index: 1000;
+}
+
+/* Mejorar la legibilidad del texto en los campos */
+.buscador-hero .filtro-searchable .searchable-trigger {
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+/* ===== MEDIA QUERIES PARA PANTALLAS GRANDES ===== */
+@media (min-width: 1200px) {
+    .buscador-hero {
+        max-width: 1400px; /* Más espacio en pantallas grandes */
+    }
+    
+    .buscador-filtros {
+        grid-template-columns: 1fr 1fr 1fr auto; /* Mantener el mismo ancho para los 3 inputs */
+        gap: 2rem; /* Más espacio entre elementos */
+    }
+}
+
+@media (min-width: 1400px) {
+    .buscador-hero {
+        max-width: 1600px; /* Máximo espacio disponible */
+    }
+    
+    .buscador-filtros {
+        grid-template-columns: 1fr 1fr 1fr auto; /* Mantener el mismo ancho para los 3 inputs */
+        gap: 2.5rem; /* Espacio generoso entre elementos */
+    }
+}

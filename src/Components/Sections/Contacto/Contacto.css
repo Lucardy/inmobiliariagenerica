@@ -1,0 +1,891 @@
+/* ===== CONTACTO ===== */
+/* Paleta de colores CIP: #5faaa7 (verde azulado), #d68500 (naranja), #bf0811 (rojo) */
+
+.contacto-section {
+    padding: 6rem 0;
+    background: #f8fafc;
+    position: relative;
+}
+
+.contacto-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.contacto-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.header-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem 0;
+    gap: 1rem;
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.decoration-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d68500, transparent);
+    border-radius: 1px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.decoration-line::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    animation: lineSweep 4s ease-in-out infinite;
+}
+
+.header-decoration:hover .decoration-line {
+    width: 70px;
+    background: linear-gradient(90deg, transparent, #ff9f1c, transparent);
+}
+
+@keyframes lineSweep {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+.decoration-dot {
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #ff9f1c 0%, #d68500 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(214, 133, 0, 0.4), 0 0 16px rgba(214, 133, 0, 0.2);
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.decoration-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border: 1px solid rgba(214, 133, 0, 0.3);
+    border-radius: 50%;
+    animation: dotRotate 3s linear infinite;
+}
+
+.decoration-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(214, 133, 0, 0.2);
+    border-radius: 50%;
+    animation: dotRotate 3s linear infinite reverse;
+}
+
+.header-decoration:hover .decoration-dot {
+    transform: scale(1.3);
+    box-shadow: 0 0 12px rgba(214, 133, 0, 0.6), 0 0 24px rgba(214, 133, 0, 0.3);
+}
+
+@keyframes dotRotate {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+        opacity: 0.8;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.contacto-header h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8d8a 30%, #5faaa7 60%, #3d7a77 100%);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    position: relative;
+    animation: gradientShift 6s ease infinite;
+}
+
+.contacto-header p {
+    font-size: 1.2rem;
+    color: #666666;
+    font-weight: 400;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Layout principal */
+.contacto-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* Sección de información */
+.contacto-info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contacto-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    border: 2px solid rgba(95, 170, 167, 0.1);
+    box-shadow: 0 8px 32px rgba(95, 170, 167, 0.08);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.contacto-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #5faaa7, #d68500);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.contacto-card:hover::before {
+    transform: scaleX(1);
+}
+
+.contacto-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(95, 170, 167, 0.15);
+    border-color: rgba(95, 170, 167, 0.3);
+}
+
+.contacto-card.clickable {
+    cursor: pointer;
+}
+
+.contacto-card.clickable:hover {
+    background: rgba(95, 170, 167, 0.02);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-icon {
+    font-size: 1.5rem;
+    color: #5faaa7;
+    background: rgba(95, 170, 167, 0.1);
+    padding: 0.75rem;
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    min-height: 3rem;
+}
+
+.contacto-card:hover .card-icon {
+    background: rgba(95, 170, 167, 0.2);
+    transform: scale(1.1);
+}
+
+.card-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.card-content {
+    margin-bottom: 1.5rem;
+}
+
+.card-content p {
+    margin: 0.5rem 0;
+    color: #4b5563;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.email-contact {
+    color: #5faaa7 !important;
+    font-weight: 600;
+    font-size: 1.1rem !important;
+}
+
+.card-action {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #5faaa7;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.contacto-card:hover .card-action {
+    color: #4a8f8c;
+}
+
+.action-icon {
+    font-size: 1.125rem;
+}
+
+/* Botones de email y redes sociales */
+.email-button {
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: white;
+    border: none;
+    padding: 0.9rem 1.8rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 6px 20px rgba(95, 170, 167, 0.25),
+                0 2px 8px rgba(95, 170, 167, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.email-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.email-button:hover::before {
+    left: 100%;
+}
+
+.email-button:hover {
+    background: linear-gradient(135deg, #4a8f8c 0%, #3d7a78 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(95, 170, 167, 0.35),
+                0 4px 15px rgba(95, 170, 167, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.email-button:active {
+    transform: translateY(-1px) scale(1);
+    box-shadow: 0 6px 20px rgba(95, 170, 167, 0.3);
+}
+
+.social-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.social-button {
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.social-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.social-button:hover::before {
+    left: 100%;
+}
+
+.social-button.facebook {
+    background: linear-gradient(135deg, #1877f2 0%, #166fe5 100%);
+}
+
+.social-button.facebook:hover {
+    background: linear-gradient(135deg, #166fe5 0%, #1464d9 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(24, 119, 242, 0.35),
+                0 4px 15px rgba(24, 119, 242, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.social-button.twitter {
+    background: linear-gradient(135deg, #1da1f2 0%, #1a91da 100%);
+}
+
+.social-button.twitter:hover {
+    background: linear-gradient(135deg, #1a91da 0%, #1781c2 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(29, 161, 242, 0.35),
+                0 4px 15px rgba(29, 161, 242, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.social-button.youtube {
+    background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+}
+
+.social-button.youtube:hover {
+    background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.35),
+                0 4px 15px rgba(255, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.social-button.instagram {
+    background: linear-gradient(135deg, #e4405f 0%, #c13584 100%);
+}
+
+.social-button.instagram:hover {
+    background: linear-gradient(135deg, #c13584 0%, #833ab4 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(228, 64, 95, 0.35),
+                0 4px 15px rgba(228, 64, 95, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.social-button:active {
+    transform: translateY(-1px) scale(1);
+}
+
+/* Horarios */
+.horarios-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.horario-principal {
+    background: linear-gradient(135deg, rgba(95, 170, 167, 0.1) 0%, rgba(214, 133, 0, 0.1) 100%);
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(95, 170, 167, 0.2);
+}
+
+.horario-dias {
+    font-weight: 700;
+    color: #5faaa7;
+    font-size: 1rem;
+}
+
+.horario-detalle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.horario-turno {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(95, 170, 167, 0.1);
+}
+
+.horario-turno:last-child {
+    border-bottom: none;
+}
+
+.turno-label {
+    font-weight: 600;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.turno-hora {
+    font-weight: 700;
+    color: #1a1a1a;
+    font-size: 0.9rem;
+}
+
+.horario-nota {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(214, 133, 0, 0.1);
+    border-radius: 8px;
+    border-left: 3px solid #d68500;
+}
+
+.nota-texto {
+    font-size: 0.8rem;
+    color: #d68500;
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* Sección del formulario */
+.contacto-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.form-container {
+    background: #ffffff;
+    border: 2px solid rgba(95, 170, 167, 0.15);
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 8px 32px rgba(95, 170, 167, 0.08);
+    transition: all 0.4s ease;
+}
+
+.form-container:hover {
+    box-shadow: 0 12px 40px rgba(95, 170, 167, 0.12);
+    border-color: rgba(95, 170, 167, 0.25);
+    transform: translateY(-2px);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-icon {
+    font-size: 2rem;
+    color: #5faaa7;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.form-header h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #5faaa7;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-header p {
+    color: #666666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Formulario */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 1rem;
+    border: 2px solid rgba(95, 170, 167, 0.2);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #5faaa7;
+    box-shadow: 0 0 0 3px rgba(95, 170, 167, 0.1);
+    transform: translateY(-1px);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9ca3af;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-button {
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: #ffffff;
+    border: none;
+    padding: 1.2rem 2.5rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    box-shadow: 0 8px 25px rgba(95, 170, 167, 0.25),
+                0 4px 12px rgba(95, 170, 167, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.submit-button:hover::before {
+    left: 100%;
+}
+
+.submit-button:hover {
+    background: linear-gradient(135deg, #4a8f8c 0%, #3d7a78 100%);
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 12px 35px rgba(95, 170, 167, 0.35),
+                0 6px 20px rgba(95, 170, 167, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.submit-button:active {
+    transform: translateY(-1px) scale(1);
+    box-shadow: 0 8px 25px rgba(95, 170, 167, 0.3);
+}
+
+.submit-icon {
+    font-size: 1.125rem;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.submit-button:hover .submit-icon {
+    transform: translateX(4px);
+}
+
+/* Sección de contacto digital */
+.contacto-digital-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 450px;
+}
+
+.contacto-digital-section .contacto-card {
+    background: #ffffff;
+    border: 2px solid rgba(95, 170, 167, 0.15);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 24px rgba(95, 170, 167, 0.08);
+    transition: all 0.3s ease;
+}
+
+.contacto-digital-section .contacto-card:hover {
+    box-shadow: 0 8px 32px rgba(95, 170, 167, 0.12);
+    border-color: rgba(95, 170, 167, 0.25);
+    transform: translateY(-2px);
+}
+
+.contacto-digital-section .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.contacto-digital-section .card-icon {
+    font-size: 1.25rem;
+    color: #5faaa7;
+}
+
+.contacto-digital-section h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.contacto-digital-section .card-content {
+    margin-bottom: 1rem;
+}
+
+.contacto-digital-section .email-contact {
+    font-size: 1rem;
+    color: #5faaa7;
+    font-weight: 600;
+    margin: 0;
+}
+
+.contacto-digital-section .card-action {
+    display: flex;
+    justify-content: center;
+}
+
+.contacto-digital-section .social-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.contacto-digital-section .social-button {
+    border: none;
+    padding: 0.625rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+}
+
+.contacto-digital-section .social-button.facebook {
+    background: linear-gradient(135deg, #1877f2 0%, #166fe5 100%);
+}
+
+.contacto-digital-section .social-button.facebook:hover {
+    background: linear-gradient(135deg, #166fe5 0%, #1464d9 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(24, 119, 242, 0.35),
+                0 4px 15px rgba(24, 119, 242, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.contacto-digital-section .social-button.twitter {
+    background: linear-gradient(135deg, #1da1f2 0%, #1a91da 100%);
+}
+
+.contacto-digital-section .social-button.twitter:hover {
+    background: linear-gradient(135deg, #1a91da 0%, #1781c2 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(29, 161, 242, 0.35),
+                0 4px 15px rgba(29, 161, 242, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.contacto-digital-section .social-button.youtube {
+    background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+}
+
+.contacto-digital-section .social-button.youtube:hover {
+    background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.35),
+                0 4px 15px rgba(255, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.contacto-digital-section .social-button.instagram {
+    background: linear-gradient(135deg, #e4405f 0%, #c13584 100%);
+}
+
+.contacto-digital-section .social-button.instagram:hover {
+    background: linear-gradient(135deg, #c13584 0%, #833ab4 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(228, 64, 95, 0.35),
+                0 4px 15px rgba(228, 64, 95, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.contacto-digital-section .email-button {
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contacto-digital-section .email-button:hover {
+    background: linear-gradient(135deg, #4a8f8c 0%, #3d7a78 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(95, 170, 167, 0.35),
+                0 4px 15px rgba(95, 170, 167, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .contacto-main {
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .contacto-main {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .contacto-header h2 {
+        font-size: 2rem !important;
+    }
+    
+    .contacto-header p {
+        font-size: 1rem;
+    }
+    
+    .form-container {
+        padding: 2rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contacto-section {
+        padding: 4rem 0;
+    }
+    
+    .contacto-container {
+        padding: 0 1rem;
+    }
+    
+    .contacto-header h2 {
+        font-size: 1.75rem !important;
+    }
+    
+    .contacto-card {
+        padding: 1.25rem;
+    }
+    
+    .form-container {
+        padding: 1.5rem;
+    }
+}
+
+/* Estilos para números de WhatsApp clickeables */
+.clickable-whatsapp {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #25d366;
+    font-weight: 500;
+    padding: 0.5rem;
+    border-radius: 6px;
+    margin: 0.5rem 0;
+    border: 1px solid transparent;
+}
+
+.clickable-whatsapp:hover {
+    background-color: rgba(37, 211, 102, 0.1);
+    border-color: rgba(37, 211, 102, 0.3);
+    transform: translateX(5px);
+    color: #128c7e;
+} 

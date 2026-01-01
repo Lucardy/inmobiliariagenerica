@@ -1,0 +1,807 @@
+/* ===== VENTAJAS COMPETITIVAS - DISEÑO MINIMALISTA Y PROFESIONAL ===== */
+
+.ventajas-section {
+    padding: 8rem 0;
+    background: #f8fafc;
+    position: relative;
+    overflow: hidden;
+}
+
+.ventajas-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235faaa7' fill-opacity='0.05'%3E%3Ccircle cx='40' cy='40' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.ventajas-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== HEADER MINIMALISTA ===== */
+.ventajas-header {
+    text-align: center;
+    margin-bottom: 5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.ventajas-section.visible .ventajas-header {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.header-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2rem 0;
+    gap: 1.5rem;
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.decoration-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d68500, transparent);
+    border-radius: 0.5px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.decoration-line::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    animation: lineSweep 4s ease-in-out infinite;
+}
+
+.header-decoration:hover .decoration-line {
+    width: 90px;
+    background: linear-gradient(90deg, transparent, #ff9f1c, transparent);
+}
+
+@keyframes lineSweep {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+.decoration-dot {
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #ff9f1c 0%, #d68500 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(214, 133, 0, 0.4), 0 0 16px rgba(214, 133, 0, 0.2);
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.decoration-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    border: 1px solid rgba(214, 133, 0, 0.3);
+    border-radius: 50%;
+    animation: dotRotate 3s linear infinite;
+}
+
+.decoration-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(214, 133, 0, 0.2);
+    border-radius: 50%;
+    animation: dotRotate 3s linear infinite reverse;
+}
+
+.header-decoration:hover .decoration-dot {
+    transform: scale(1.3);
+    box-shadow: 0 0 12px rgba(214, 133, 0, 0.6), 0 0 24px rgba(214, 133, 0, 0.3);
+}
+
+@keyframes dotRotate {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+        opacity: 0.8;
+    }
+}
+
+.ventajas-header h2 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8d8a 30%, #5faaa7 60%, #3d7a77 100%);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    text-transform: none;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    animation: gradientShift 6s ease infinite;
+}
+
+.ventajas-header p {
+    font-size: 1.25rem;
+    color: #666666;
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ===== GRID DE VENTAJAS ===== */
+.ventajas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 5rem;
+}
+
+/* ===== TARJETAS MINIMALISTAS ===== */
+.ventaja-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    text-align: left;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(95, 170, 167, 0.15);
+    box-shadow: 0 4px 20px rgba(95, 170, 167, 0.08);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.ventajas-section.visible .ventaja-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ventajas-section.visible .ventaja-card:nth-child(1) { transition-delay: 0.1s; }
+.ventajas-section.visible .ventaja-card:nth-child(2) { transition-delay: 0.2s; }
+.ventajas-section.visible .ventaja-card:nth-child(3) { transition-delay: 0.3s; }
+.ventajas-section.visible .ventaja-card:nth-child(4) { transition-delay: 0.4s; }
+.ventajas-section.visible .ventaja-card:nth-child(5) { transition-delay: 0.5s; }
+.ventajas-section.visible .ventaja-card:nth-child(6) { transition-delay: 0.6s; }
+
+.ventaja-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(95, 170, 167, 0.15);
+    border-color: var(--card-color);
+}
+
+.ventaja-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--card-color) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.ventaja-card:hover .ventaja-overlay {
+    opacity: 0.03;
+}
+
+.ventaja-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--card-color);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    color: white;
+    font-size: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.ventaja-card:hover .ventaja-icon {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.ventaja-content {
+    position: relative;
+    z-index: 2;
+}
+
+.ventaja-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.ventaja-descripcion {
+    color: #666666;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.ventaja-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ventaja-features li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    color: #666666;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.feature-icon {
+    color: var(--card-color);
+    margin-right: 0.75rem;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* ===== CTA MINIMALISTA ===== */
+.ventajas-cta {
+    background: #ffffff;
+    border-radius: 32px;
+    padding: 4rem 3rem;
+    text-align: center;
+    border: 2px solid rgba(95, 170, 167, 0.15);
+    box-shadow: 0 8px 32px rgba(95, 170, 167, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 2;
+}
+
+.ventajas-cta h3 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #5faaa7;
+    margin-bottom: 1.5rem;
+    text-transform: none;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.ventajas-cta p {
+    font-size: 1.25rem;
+    color: #666666;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.ventajas-cta .cta-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: row !important;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: white;
+    padding: 1.4rem 3rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.15rem;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(95, 170, 167, 0.25),
+                0 4px 12px rgba(95, 170, 167, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    line-height: 1;
+}
+
+.ventajas-cta .cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.ventajas-cta .cta-button:hover::before {
+    left: 100%;
+}
+
+.ventajas-cta .cta-button:hover {
+    background: linear-gradient(135deg, #4a8f8c 0%, #3d7a78 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(95, 170, 167, 0.35),
+                0 6px 20px rgba(95, 170, 167, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.ventajas-cta .cta-button:active {
+    transform: translateY(-1px) scale(1);
+    box-shadow: 0 8px 25px rgba(95, 170, 167, 0.3);
+}
+
+.ventajas-cta .cta-button span {
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+.ventajas-cta .cta-icon {
+    font-size: 1.1rem;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+}
+
+.ventajas-cta .cta-button:hover .cta-icon {
+    transform: translateX(6px);
+}
+
+.cta-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    z-index: 1;
+}
+
+.cta-circle {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 100px;
+    height: 100px;
+    border: 2px solid rgba(95, 170, 167, 0.1);
+    border-radius: 50%;
+}
+
+.cta-line {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(95, 170, 167, 0.2));
+    transform: rotate(45deg);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Desktop Large */
+@media (min-width: 1400px) {
+    .ventajas-container {
+        max-width: 1600px;
+    }
+    
+    .ventaja-card {
+        padding: 3.5rem 3rem;
+    }
+    
+    .ventaja-icon {
+        width: 90px;
+        height: 90px;
+        font-size: 2.2rem;
+    }
+    
+    .ventaja-card h3 {
+        font-size: 1.6rem;
+    }
+    
+    .ventaja-descripcion {
+        font-size: 1.1rem;
+    }
+    
+    .ventajas-cta {
+        padding: 5rem 4rem;
+    }
+    
+    .ventajas-cta h3 {
+        font-size: 3rem;
+    }
+}
+
+/* Desktop Medium */
+@media (max-width: 1200px) {
+    .ventajas-container {
+        max-width: 1000px;
+        padding: 0 1.5rem;
+    }
+    
+    .ventajas-grid {
+        gap: 2rem;
+    }
+    
+    .ventaja-card {
+        padding: 2.5rem 2rem;
+    }
+    
+    .ventaja-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+}
+
+/* Tablet Large */
+@media (max-width: 1024px) {
+    .ventajas-section {
+        padding: 6rem 0;
+    }
+    
+    .ventajas-header h2 {
+        font-size: 3rem;
+    }
+    
+    .ventajas-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    .ventaja-card {
+        padding: 2.5rem 2rem;
+    }
+    
+    .ventajas-cta {
+        padding: 3.5rem 2.5rem;
+    }
+    
+    .ventajas-cta h3 {
+        font-size: 2.2rem;
+    }
+}
+
+/* Tablet Medium */
+@media (max-width: 900px) {
+    .ventajas-grid {
+        gap: 1.5rem;
+    }
+    
+    .ventaja-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .ventaja-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 1.6rem;
+    }
+}
+
+/* Tablet Small */
+@media (max-width: 768px) {
+    .ventajas-section {
+        padding: 5rem 0;
+    }
+    
+    .ventajas-container {
+        padding: 0 1rem;
+    }
+    
+    .ventajas-header h2 {
+        font-size: 2.5rem;
+    }
+    
+    .ventajas-header p {
+        font-size: 1.1rem;
+    }
+    
+    .ventajas-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .ventaja-card {
+        padding: 2rem;
+    }
+    
+    .ventaja-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+    
+    .ventaja-card h3 {
+        font-size: 1.4rem;
+    }
+    
+    .ventajas-cta {
+        padding: 3rem 2rem;
+    }
+    
+    .ventajas-cta h3 {
+        font-size: 2rem;
+    }
+    
+    .ventajas-cta p {
+        font-size: 1.1rem;
+    }
+    
+    .ventajas-cta .cta-button {
+        padding: 1.2rem 2.2rem;
+        font-size: 1.05rem;
+        gap: 0.9rem;
+    }
+    
+    .ventajas-cta .cta-icon {
+        font-size: 1.05rem;
+    }
+}
+
+/* Mobile Large */
+@media (max-width: 480px) {
+    .ventajas-section {
+        padding: 4rem 0;
+    }
+    
+    .ventajas-container {
+        padding: 0 0.8rem;
+    }
+    
+    .ventajas-header h2 {
+        font-size: 2.2rem;
+    }
+    
+    .ventajas-header p {
+        font-size: 1rem;
+    }
+    
+    .ventajas-header {
+        margin-bottom: 4rem;
+    }
+    
+    .ventaja-card {
+        padding: 1.8rem;
+    }
+    
+    .ventaja-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .ventaja-card h3 {
+        font-size: 1.3rem;
+    }
+    
+    .ventaja-descripcion {
+        font-size: 0.95rem;
+    }
+    
+    .ventajas-cta {
+        padding: 2.5rem 1.5rem;
+    }
+    
+    .ventajas-cta h3 {
+        font-size: 1.8rem;
+    }
+    
+    .ventajas-cta p {
+        font-size: 1rem;
+    }
+    
+    .ventajas-cta .cta-button {
+        padding: 1.1rem 2rem;
+        font-size: 1rem;
+        gap: 0.8rem;
+    }
+    
+    .ventajas-cta .cta-icon {
+        font-size: 1rem;
+    }
+    
+    .header-decoration {
+        margin: 1.5rem 0;
+    }
+    
+    .decoration-line {
+        width: 60px;
+    }
+}
+
+/* Mobile Medium */
+@media (max-width: 400px) {
+    .ventajas-section {
+        padding: 3.5rem 0;
+    }
+    
+    .ventajas-container {
+        padding: 0 0.5rem;
+    }
+    
+    .ventajas-header h2 {
+        font-size: 2rem;
+    }
+    
+    .ventaja-card {
+        padding: 1.5rem;
+    }
+    
+    .ventaja-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.4rem;
+    }
+    
+    .ventaja-card h3 {
+        font-size: 1.2rem;
+    }
+    
+    .ventaja-descripcion {
+        font-size: 0.9rem;
+    }
+    
+    .ventajas-cta {
+        padding: 2rem 1.2rem;
+    }
+    
+    .ventajas-cta h3 {
+        font-size: 1.6rem;
+    }
+    
+    .ventajas-cta .cta-button {
+        padding: 1rem 1.8rem;
+        font-size: 0.95rem;
+        gap: 0.75rem;
+    }
+    
+    .ventajas-cta .cta-icon {
+        font-size: 0.95rem;
+    }
+}
+
+/* ===== ANIMACIONES ADICIONALES ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ===== ESTADOS DE HOVER MEJORADOS ===== */
+.ventaja-card:hover .ventaja-features li {
+    transform: translateX(3px);
+    transition: transform 0.3s ease;
+}
+
+.ventaja-card:hover .ventaja-features li:nth-child(1) { transition-delay: 0.1s; }
+.ventaja-card:hover .ventaja-features li:nth-child(2) { transition-delay: 0.2s; }
+.ventaja-card:hover .ventaja-features li:nth-child(3) { transition-delay: 0.3s; }
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+    .ventaja-card,
+    .ventajas-cta .cta-button,
+    .ventaja-icon {
+        transition: none;
+    }
+    
+    .ventajas-section.visible .ventaja-card {
+        animation: none;
+    }
+}
+
+/* ===== ESTADOS DE FOCUS ===== */
+.ventajas-cta .cta-button:focus {
+    outline: 2px solid #5faaa7;
+    outline-offset: 2px;
+}
+
+.ventaja-card:focus-within {
+    outline: 2px solid var(--card-color);
+    outline-offset: 2px;
+}

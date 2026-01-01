@@ -1,0 +1,227 @@
+/* ===== FORMULARIO DE CARACTERÍSTICAS ===== */
+
+.caracteristicas-form {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(95, 170, 167, 0.1);
+}
+
+.caracteristicas-form h3 {
+    color: #1a1a1a;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.caracteristicas-form .form-help {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+/* ===== TIPOS DE CARACTERÍSTICAS ===== */
+.tipo-caracteristicas {
+    margin-bottom: 2.5rem;
+}
+
+.tipo-caracteristicas:last-child {
+    margin-bottom: 0;
+}
+
+.tipo-titulo {
+    color: #5faaa7;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(95, 170, 167, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ===== GRID DE CARACTERÍSTICAS ===== */
+.caracteristicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ===== CARACTERÍSTICAS BOOLEANAS (CHECKBOXES) ===== */
+.caracteristica-booleana {
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 0.75rem;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    width: 100%;
+}
+
+.checkbox-label:hover {
+    background: rgba(95, 170, 167, 0.05);
+    border-color: rgba(95, 170, 167, 0.2);
+}
+
+.checkbox-label input[type="checkbox"] {
+    display: none;
+}
+
+.checkbox-custom {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #d1d5db;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .checkbox-custom {
+    background: #5faaa7;
+    border-color: #5faaa7;
+}
+
+.check-icon {
+    color: white;
+    font-size: 0.75rem;
+}
+
+.times-icon {
+    color: #9ca3af;
+    font-size: 0.75rem;
+}
+
+.checkbox-text {
+    font-weight: 500;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ===== CARACTERÍSTICAS NUMÉRICAS Y DE TEXTO ===== */
+.caracteristica-numero,
+.caracteristica-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-label {
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.unidad {
+    color: #6b7280;
+    font-weight: 400;
+    font-size: 0.8rem;
+}
+
+.descripcion {
+    color: #9ca3af;
+    cursor: help;
+    margin-left: auto;
+}
+
+.descripcion:hover {
+    color: #5faaa7;
+}
+
+.caracteristica-numero input,
+.caracteristica-texto input {
+    padding: 0.75rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.caracteristica-numero input:focus,
+.caracteristica-texto input:focus {
+    outline: none;
+    border-color: #5faaa7;
+    box-shadow: 0 0 0 3px rgba(95, 170, 167, 0.1);
+}
+
+.caracteristica-numero input::placeholder,
+.caracteristica-texto input::placeholder {
+    color: #9ca3af;
+}
+
+/* ===== ESTADOS DE CARGA Y ERROR ===== */
+.loading,
+.error {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280;
+    font-style: italic;
+}
+
+.error {
+    color: #bf0811;
+    background: rgba(191, 8, 17, 0.05);
+    border: 1px solid rgba(191, 8, 17, 0.2);
+    border-radius: 8px;
+}
+
+.error-message {
+    color: #bf0811;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: rgba(191, 8, 17, 0.05);
+    border: 1px solid rgba(191, 8, 17, 0.2);
+    border-radius: 8px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .caracteristicas-form {
+        padding: 1.5rem;
+    }
+    
+    .caracteristicas-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .checkbox-label {
+        padding: 0.5rem;
+    }
+    
+    .tipo-titulo {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .caracteristicas-form {
+        padding: 1rem;
+    }
+    
+    .caracteristicas-form h3 {
+        font-size: 1.25rem;
+    }
+}

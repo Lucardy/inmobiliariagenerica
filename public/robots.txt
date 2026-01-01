@@ -1,0 +1,15 @@
+# robots.txt para Inmobiliaria CIP
+# https://inmobiliariacip.com.ar/robots.txt
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /propiedades/crear
+Disallow: /propiedades/editar/
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://inmobiliariacip.com.ar/api/endpoints/sitemap.php
+
+# Crawl-delay (opcional, ajustar según necesidad)
+Crawl-delay: 1

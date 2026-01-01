@@ -1,0 +1,344 @@
+/* ===== ERROR BOUNDARY - DISEÑO MODERNO ===== */
+/* Paleta de colores CIP: #5faaa7 (verde azulado), #d68500 (naranja), #bf0811 (rojo) */
+
+.error-boundary {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8fafc 0%, #e9ecef 100%);
+    padding: 2rem;
+}
+
+.error-boundary-container {
+    max-width: 700px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.error-boundary-content {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1),
+                0 4px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ICONO ===== */
+.error-boundary-icon {
+    font-size: 4rem;
+    color: #bf0811;
+    margin-bottom: 1.5rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* ===== TÍTULO Y MENSAJE ===== */
+.error-boundary-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8d8a 30%, #5faaa7 60%, #3d7a77 100%);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 6s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.error-boundary-message {
+    font-size: 1.125rem;
+    color: #6b7280;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+/* ===== ID DEL ERROR ===== */
+.error-boundary-id {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.error-id-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.error-id-value {
+    font-size: 0.875rem;
+    color: #1f2937;
+    font-family: 'Courier New', monospace;
+    background: #ffffff;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-weight: 600;
+}
+
+/* ===== DETALLES TÉCNICOS ===== */
+.error-boundary-details {
+    margin: 2rem 0;
+    text-align: left;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f9fafb;
+}
+
+.error-details-summary {
+    padding: 1rem 1.5rem;
+    background: #f3f4f6;
+    cursor: pointer;
+    font-weight: 600;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s ease;
+    user-select: none;
+}
+
+.error-details-summary:hover {
+    background: #e5e7eb;
+}
+
+.error-details-summary svg {
+    color: #bf0811;
+    font-size: 1rem;
+}
+
+.error-details-content {
+    padding: 1.5rem;
+    background: #ffffff;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.error-stack {
+    font-family: 'Courier New', monospace;
+    font-size: 0.875rem;
+    color: #1f2937;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0;
+    line-height: 1.6;
+    background: #f9fafb;
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+}
+
+/* ===== ACCIONES ===== */
+.error-boundary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.error-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    min-height: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.error-action-btn svg {
+    font-size: 1.125rem;
+}
+
+.error-action-primary {
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: #ffffff;
+    border: 2px solid #5faaa7;
+}
+
+.error-action-primary:hover {
+    background: linear-gradient(135deg, #4a8f8c 0%, #3d7a78 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(95, 170, 167, 0.3);
+}
+
+.error-action-primary:active {
+    transform: translateY(0);
+}
+
+.error-action-secondary {
+    background: #ffffff;
+    color: #5faaa7;
+    border: 2px solid #5faaa7;
+}
+
+.error-action-secondary:hover {
+    background: #5faaa7;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(95, 170, 167, 0.2);
+}
+
+.error-action-secondary:active {
+    transform: translateY(0);
+}
+
+/* ===== INFORMACIÓN DE CONTACTO ===== */
+.error-boundary-help {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.error-boundary-help p {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.error-contact-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.error-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #5faaa7;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.2s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+.error-contact-link:hover {
+    color: #4a8f8c;
+    background: rgba(95, 170, 167, 0.1);
+    border-color: rgba(95, 170, 167, 0.2);
+}
+
+.error-contact-link svg {
+    font-size: 1rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .error-boundary {
+        padding: 1rem;
+    }
+
+    .error-boundary-content {
+        padding: 2rem 1.5rem;
+    }
+
+    .error-boundary-title {
+        font-size: 1.5rem;
+    }
+
+    .error-boundary-icon {
+        font-size: 3rem;
+    }
+
+    .error-boundary-message {
+        font-size: 1rem;
+    }
+
+    .error-action-btn {
+        padding: 0.875rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .error-details-content {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .error-boundary-content {
+        padding: 1.5rem 1rem;
+    }
+
+    .error-boundary-title {
+        font-size: 1.25rem;
+    }
+
+    .error-boundary-icon {
+        font-size: 2.5rem;
+    }
+
+    .error-action-btn {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+    .error-boundary-content {
+        animation: none;
+    }
+
+    .error-boundary-icon {
+        animation: none;
+    }
+
+    .error-boundary-title {
+        animation: none;
+    }
+}
+

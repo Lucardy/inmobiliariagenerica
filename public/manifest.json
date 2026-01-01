@@ -1,0 +1,29 @@
+{
+  "name": "Inmobiliaria CIP - Propiedades en Carpintería",
+  "short_name": "Inmobiliaria CIP",
+  "description": "Inmobiliaria especializada en propiedades en venta y alquiler en Carpintería y zona. Tu asesor inmobiliario de confianza.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/logo-cip.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-cip.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "real-estate", "shopping"],
+  "lang": "es-AR",
+  "dir": "ltr",
+  "scope": "/",
+  "prefer_related_applications": false
+}

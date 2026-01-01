@@ -1,0 +1,182 @@
+.admin-ubicaciones-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.admin-ubicaciones-header {
+    padding: 2rem;
+    position: relative;
+}
+
+.back-button {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, #5faaa7 0%, #4a8f8c 100%);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(95, 170, 167, 0.25);
+    text-decoration: none;
+    z-index: 100;
+    visibility: visible;
+    opacity: 1;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(95, 170, 167, 0.35);
+    background: linear-gradient(135deg, #4a8f8c 0%, #3d7a78 100%);
+}
+
+.back-button svg {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.back-button:hover svg {
+    transform: translateX(-3px);
+}
+
+
+.admin-ubicaciones-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem 2rem 2rem;
+}
+
+.ubicaciones-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.info-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(95, 170, 167, 0.1);
+    box-shadow: 0 8px 25px rgba(95, 170, 167, 0.05);
+    transition: all 0.3s ease;
+    border-left: 4px solid #5faaa7;
+}
+
+.info-card:hover {
+    box-shadow: 0 18px 45px rgba(95, 170, 167, 0.1);
+    transform: translateY(-3px);
+    border-left-color: #d68500;
+}
+
+.info-card h3 {
+    margin: 0 0 1.5rem 0;
+    color: #5faaa7;
+    font-size: 1.4rem;
+    font-weight: 700;
+    border-bottom: 2px solid #5faaa7;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.info-card ul {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.info-card li {
+    margin-bottom: 0.5rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.info-card strong {
+    color: #333;
+}
+
+.ubicaciones-main {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(95, 170, 167, 0.05);
+    padding: 2rem;
+    border: 1px solid rgba(95, 170, 167, 0.1);
+    overflow: visible;
+}
+
+.admin-access-denied {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    padding: 2rem;
+}
+
+.admin-access-denied h2 {
+    color: #dc3545;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.admin-access-denied p {
+    color: #6c757d;
+    font-size: 1.1rem;
+    max-width: 400px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-ubicaciones-header {
+        padding: 1rem;
+    }
+    
+    .back-button {
+        position: static;
+        margin-bottom: 1rem;
+        align-self: flex-start;
+    }
+    
+    .admin-ubicaciones-content {
+        padding: 1rem;
+    }
+    
+    .ubicaciones-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-ubicaciones-page {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.admin-ubicaciones-header {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.info-card {
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.info-card:nth-child(2) {
+    animation-delay: 0.1s;
+}

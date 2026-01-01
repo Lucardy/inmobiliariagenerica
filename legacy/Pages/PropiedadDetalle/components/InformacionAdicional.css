@@ -1,0 +1,58 @@
+/* ===== INFORMACIÓN ADICIONAL ===== */
+/* Paleta de colores CIP: #5faaa7 (verde azulado), #d68500 (naranja), #bf0811 (rojo) */
+
+.propiedad-detalle-info-adicional {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid rgba(95, 170, 167, 0.2);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(95, 170, 167, 0.1);
+}
+
+.info-item:hover {
+    background: rgba(95, 170, 167, 0.02);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(95, 170, 167, 0.15);
+    border-color: rgba(95, 170, 167, 0.4);
+}
+
+.info-item svg {
+    color: #5faaa7;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.info-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.info-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1a1a1a;
+}

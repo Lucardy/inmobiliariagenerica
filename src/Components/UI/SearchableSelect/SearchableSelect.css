@@ -1,0 +1,487 @@
+/* ===== SEARCHABLE SELECT - COMPONENTE DE BÚSQUEDA CON AUTOCOMPLETADO ===== */
+
+.searchable-select {
+    position: relative;
+    width: 100%;
+    font-family: inherit;
+}
+
+.searchable-select.open {
+    z-index: 1000;
+}
+
+/* ===== LABEL ===== */
+.searchable-select-label {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: #374151;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.searchable-select-label .required {
+    color: #bf0811;
+    font-weight: 700;
+}
+
+/* ===== TRIGGER PRINCIPAL ===== */
+.searchable-trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    gap: 12px;
+    box-sizing: border-box;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.searchable-trigger:hover {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.searchable-trigger:focus-within {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    outline: none;
+}
+
+.searchable-select.open .searchable-trigger {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.searchable-select.error .searchable-trigger {
+    border-color: #bf0811;
+    box-shadow: 0 0 0 3px rgba(191, 8, 17, 0.1);
+}
+
+.searchable-select.disabled .searchable-trigger {
+    background: #f9fafb;
+    border-color: #d1d5db;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== ICONO DEL TRIGGER ===== */
+.trigger-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 1rem;
+    flex-shrink: 0;
+    width: 20px;
+}
+
+.searchable-select.open .trigger-icon {
+    color: #10b981;
+}
+
+/* ===== CONTENIDO DEL TRIGGER ===== */
+.trigger-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+}
+
+.trigger-text {
+    color: #374151;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.trigger-text.placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+/* ===== INPUT DE BÚSQUEDA ===== */
+.search-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #374151;
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.search-input::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+/* ===== ACCIONES DEL TRIGGER ===== */
+.trigger-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.clear-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: #f3f4f6;
+    color: #6b7280;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.clear-button:hover {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.clear-button:active {
+    transform: scale(0.95);
+}
+
+/* ===== CHEVRON ===== */
+.chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.searchable-select.open .chevron {
+    transform: rotate(180deg);
+    color: #10b981;
+}
+
+/* ===== DROPDOWN ===== */
+.searchable-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: transparent;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* Contenido del dropdown */
+.searchable-dropdown-content {
+    position: relative;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+    animation: dropdownSlideIn 0.2s ease-out;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    pointer-events: auto;
+}
+
+@keyframes dropdownSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== OPCIONES ===== */
+.searchable-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f3f4f6;
+    gap: 12px;
+    background: #ffffff;
+    position: relative;
+}
+
+.searchable-option:last-child {
+    border-bottom: none;
+}
+
+.searchable-option:hover {
+    background: #f9fafb;
+}
+
+.searchable-option.focused {
+    background: rgba(95, 170, 167, 0.05);
+    border-left: 3px solid #5faaa7;
+}
+
+.searchable-option.selected {
+    background: rgba(95, 170, 167, 0.1);
+    border-left: 3px solid #5faaa7;
+}
+
+.searchable-option.selected .option-label {
+    color: #5faaa7;
+}
+
+/* ===== ICONO DE OPCIÓN ===== */
+.option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: #5faaa7;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.searchable-option.focused .option-icon,
+.searchable-option.selected .option-icon {
+    color: #4a8f8c;
+}
+
+/* ===== CONTENIDO DE OPCIÓN ===== */
+.option-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.option-label {
+    color: #374151;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.option-subtitle {
+    color: #6b7280;
+    font-size: 0.85rem;
+    font-weight: 400;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.option-description {
+    color: #9ca3af;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ===== ESTADOS DE CARGA Y SIN OPCIONES ===== */
+.loading-options,
+.no-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    color: #6b7280;
+    font-size: 0.9rem;
+    gap: 8px;
+    background: #ffffff;
+    position: relative;
+}
+
+.loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #e5e7eb;
+    border-top: 2px solid #10b981;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== SCROLLBAR PERSONALIZADO ===== */
+.searchable-dropdown-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.searchable-dropdown-content::-webkit-scrollbar-track {
+    background: #f8fafc;
+    border-radius: 4px;
+    margin: 4px 0;
+}
+
+.searchable-dropdown-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+}
+
+.searchable-dropdown-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.searchable-dropdown-content::-webkit-scrollbar-thumb:active {
+    background: #64748b;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .searchable-trigger {
+        min-height: 44px;
+        padding: 10px 14px;
+        gap: 10px;
+    }
+    
+    .trigger-icon {
+        font-size: 0.9rem;
+        width: 18px;
+    }
+    
+    .trigger-text,
+    .search-input {
+        font-size: 0.9rem;
+    }
+    
+    .searchable-dropdown-content {
+        max-height: 400px;
+    }
+    
+    .searchable-option {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+    
+    .option-label {
+        font-size: 0.9rem;
+    }
+    
+    .option-subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .option-description {
+        font-size: 0.75rem;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .searchable-trigger {
+        min-height: 40px;
+        padding: 8px 12px;
+        gap: 8px;
+    }
+    
+    .trigger-icon {
+        font-size: 0.85rem;
+        width: 16px;
+    }
+    
+    .trigger-text,
+    .search-input {
+        font-size: 0.85rem;
+    }
+    
+    .searchable-dropdown-content {
+        max-height: 350px;
+    }
+    
+    .searchable-option {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+    
+    .option-label {
+        font-size: 0.85rem;
+    }
+    
+    .option-subtitle {
+        font-size: 0.75rem;
+    }
+    
+    .option-description {
+        font-size: 0.7rem;
+    }
+    
+    .clear-button {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .chevron {
+        font-size: 0.75rem;
+    }
+}
+
+/* ===== ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+    .searchable-trigger,
+    .searchable-option,
+    .chevron,
+    .clear-button {
+        transition: none;
+    }
+    
+    .searchable-dropdown-content {
+        animation: none;
+    }
+}
+
+/* ===== ESTADOS DE FOCUS PARA TECLADO ===== */
+.searchable-trigger:focus-within {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+}
+
+.searchable-option:focus {
+    outline: 2px solid #10b981;
+    outline-offset: -2px;
+}
+
+/* ===== MEJORAS DE PERFORMANCE ===== */
+.searchable-dropdown,
+.searchable-dropdown-content {
+    will-change: scroll-position;
+    transform: translateZ(0);
+    isolation: isolate;
+}
+
+/* ===== SCROLL SUAVE ===== */
+.searchable-dropdown-content {
+    scroll-behavior: smooth;
+}

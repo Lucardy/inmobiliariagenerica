@@ -1,0 +1,77 @@
+/* Paleta de colores CIP: #5faaa7 (verde azulado), #d68500 (naranja), #bf0811 (rojo) */
+
+.auth-ui-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.auth-ui-input-label {
+    color: #374151;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.025em;
+    line-height: 1.4;
+}
+
+.auth-ui-input {
+    width: 100%;
+    padding: 1.125rem 1.375rem;
+    border: 2px solid rgba(95, 170, 167, 0.3);
+    border-radius: 14px;
+    transition: all 0.2s ease;
+    background: #ffffff;
+    margin-bottom: 0;
+    outline: none;
+    color: #1a1a1a;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.5;
+    box-shadow: 0 1px 3px rgba(95, 170, 167, 0.1);
+    box-sizing: border-box;
+}
+
+.auth-ui-input:hover {
+    border-color: rgba(95, 170, 167, 0.5);
+    background: rgba(95, 170, 167, 0.02);
+}
+
+.auth-ui-input.valid {
+    border-color: #5faaa7;
+    box-shadow: 0 0 0 4px rgba(95, 170, 167, 0.15);
+    background: rgba(95, 170, 167, 0.02);
+}
+
+.auth-ui-input.invalid {
+    border-color: #bf0811;
+    box-shadow: 0 0 0 4px rgba(191, 8, 17, 0.15);
+    background: rgba(191, 8, 17, 0.02);
+}
+
+.auth-ui-input:focus {
+    border-color: #5faaa7;
+    box-shadow: 0 0 0 4px rgba(95, 170, 167, 0.15);
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+.auth-ui-input::placeholder {
+    color: #6b7280;
+    font-weight: 400;
+}
+
+.auth-ui-input-error {
+    border-color: #bf0811;
+    background: rgba(191, 8, 17, 0.02);
+}
+
+.auth-ui-input-error-msg {
+    color: #bf0811;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    font-weight: 500;
+    line-height: 1.4;
+} 
